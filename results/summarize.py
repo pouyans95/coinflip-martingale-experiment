@@ -38,7 +38,9 @@ def main():
     deposit = Decimal(meta["Deposit"].split()[0])
     currency = meta["Deposit"].split()[1]
 
-    profit = lambda r: Decimal(r["Profit"])
+    def profit(r):
+        return Decimal(r["Profit"])
+
     seeds = sorted(int(r["InpSeed"]) for r in runs)
     profitable = [r for r in runs if profit(r) > 0]
     losing = [r for r in runs if profit(r) < 0]
