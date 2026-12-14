@@ -7,26 +7,26 @@ These are the settings used for the tests shown in the video. Use them to reprod
 | Setting | Value |
 |---|---|
 | Expert | `CoinFlipEA.ex5` (compiled from `src/CoinFlipEA.mq5`) |
-| Symbol | TODO |
-| Timeframe | TODO |
-| Date range | TODO |
-| Tick model ("Modelling") | TODO |
-| Initial deposit | TODO |
-| Account currency | TODO |
-| Leverage | TODO |
-| Spread | TODO |
-| Commission | TODO |
-| Broker / server | TODO (optional) |
-| Optimization | TODO (should be "Slow complete algorithm", not genetic) |
+| Symbol | EURUSD |
+| Timeframe | H1 |
+| Date range | 2026.01.01 – 2026.11.26 |
+| Forward | No |
+| Delays | 10 ms |
+| Modelling | Every tick |
+| Initial deposit | 500 USD |
+| Leverage | 1:1000 |
+| Broker / server | AMarkets-Demo |
+| Optimization | Slow complete algorithm |
+| Optimization criterion | Balance max |
 
 ## Inputs
 
-| Input | Value |
-|---|---|
-| `InpSeed` | TODO: optimized from ? to ?, step ? (expected 1 → 1000, step 1) |
-| `InpMartingale` | TODO: which runs used `true`, which used `false` |
-| `InpLot` | TODO |
-| `InpSLPoints` | TODO |
-| `InpTPPoints` | TODO |
+| Input | Value | Optimized |
+|---|---|---|
+| `InpSeed` | Start `1`, Step `1`, Stop `1000` | Yes |
+| `InpMartingale` | `true` | No |
+| `InpLot` | `0.01` | No |
+| `InpSLPoints` | `300` | No |
+| `InpTPPoints` | `300` | No |
 
-The `.set` file with these inputs will be at `tester/CoinFlipEA_optimization.set` (TODO: not added yet).
+For a single run, untick Optimization and set `InpSeed` to one value. The video uses Seed `826`.

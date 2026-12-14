@@ -40,18 +40,19 @@ The values used in the video are in [`tester/SETTINGS.md`](tester/SETTINGS.md).
 
 1. Copy `src/CoinFlipEA.mq5` to your `MQL5/Experts/` folder and compile it in MetaEditor (F7).
 2. Open the Strategy Tester and use the settings from [`tester/SETTINGS.md`](tester/SETTINGS.md).
-3. **Single run:** set `InpSeed` and start the test.
+3. **Single run:** set `InpSeed` (the video uses `826`) and start the test.
 4. **1000 runs:**
-   - In the Inputs tab, right-click → Load, and choose `tester/CoinFlipEA_optimization.set` (TODO: file not added yet).
    - Set Optimization to **Slow complete algorithm**.
-   - Optimize `InpSeed` from `1` to `1000`, step `1`.
+   - In the Inputs tab, tick `InpSeed` and set Start `1`, Step `1`, Stop `1000`. Leave the other inputs unticked, with the values from [`tester/SETTINGS.md`](tester/SETTINGS.md).
    - Don't use **Fast genetic based algorithm**. The genetic algorithm searches for "good" Seeds, which is exactly the cherry-picking the video warns about.
 
 > Results depend on the broker's historical data, spread and commission, so another broker can give different numbers. The same Seed on the same data always gives the same Buy/Sell sequence.
 
 ## Results
 
-TODO: results will be added in `results/summary.md` once the optimization exports are in the repo. No numbers are stated here until then.
+Of the 1000 runs (Seeds 1–1000, martingale on), 240 ended in profit and 760 in a loss. 332 ended with a final balance at or below zero. Seed `826`, the one shown in the video, ranked 151st by profit, and no run had a lower equity drawdown.
+
+Details, and how they were counted: [`results/summary.md`](results/summary.md).
 
 ## Questions to ask when you see a profitable chart
 
